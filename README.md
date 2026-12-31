@@ -101,6 +101,12 @@ The package works as-is, but its behaviour may be customized with the following 
 
   In the changelog, shows emoji for each commit. In the default mode (`false`), emojis are omitted from commits and only the heading contains them (i.e. `🐛 Bug Fixes`)
 
+- **`tagPrefix`** (default: `""`)
+
+  Use a literal prefix to select release tags. For example, `"cli-"` selects
+  `cli-1.2.3` and ignores releases of other packages. The prefix is removed
+  before checking whether the selected version is still in initial development.
+
 - **`minorForBreakingInDevelopment`** (default: `true`)
 
   Breaking changes during development will be considered as _minor_ instead of _major_ bumps (see [semver spec](https://semver.org/#spec-item-4)).

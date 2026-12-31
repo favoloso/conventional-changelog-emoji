@@ -22,13 +22,15 @@ function isSemver(tag) {
 /**
  * Extracts semver tags from `git log --decorate` output, most recent first.
  */
-function parseSemverTags(log) {
+function parseSemverTags(log, tagPrefix = "") {
   const tags = [];
   log.split("\n").forEach(decorations => {
     let match;
     TAG_REGEX.lastIndex = 0;
     while ((match = TAG_REGEX.exec(decorations))) {
-      if (isSemver(match[1])) tags.push(match[1]);
+      if (!match[1].startsWith(tagPrefix)) continue;
+      const version = match[1].slice(tagPrefix.length);
+      if (isSemver(version)) tags.push(version);
     }
   });
   return tags;
@@ -38,7 +40,7 @@ function parseSemverTags(log) {
  * Lists semver tags reachable from HEAD, most recent first
  * (replaces `git-semver-tags`).
  */
-function gitSemverTags() {
+function gitSemverTags(tagPrefix) {
   return new Promise((resolve, reject) => {
     execFile(
       "git",
@@ -49,7 +51,7 @@ function gitSemverTags() {
           reject(err);
           return;
         }
-        resolve(parseSemverTags(stdout));
+        resolve(parseSemverTags(stdout, tagPrefix));
       }
     );
   });

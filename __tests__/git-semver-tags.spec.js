@@ -17,3 +17,9 @@ describe("git semver tags", () => {
     ]);
   });
 });
+
+it("matches only a literal tag prefix and validates the remaining version", () => {
+  const log =
+    " (tag: pkg.1.2.3, tag: pkgX1.0.0, tag: v3.0.0, tag: pkg.invalid)";
+  expect(parseSemverTags(log, "pkg.")).toEqual(["1.2.3"]);
+});

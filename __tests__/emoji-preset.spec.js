@@ -217,6 +217,15 @@ describe("emoji preset", () => {
       expect(getBump()).toEqual("minor");
     });
 
+    it("should use the latest matching tag to detect initial development", () => {
+      gitTag("cli-1.0.0");
+      gitCommit("🐛 fix");
+      gitTag("v0.1.0");
+      gitCommit("🚨 breaking!");
+      setConfig({ tagPrefix: "cli-" });
+      expect(getBump()).toEqual("major");
+    });
+
     it("should put breaking changes into a major if configured", () => {
       gitTag("v0.3.2");
       gitCommit("✨ sparkles joy with new feat\n\n🚨 breaking");

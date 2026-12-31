@@ -1,6 +1,3 @@
-/**
- * @todo Make configurable with `tagPrefix`
- */
 const initialDevelopmentRegex = /^(=)?(v)?0\.(.*)$/;
 
 /**

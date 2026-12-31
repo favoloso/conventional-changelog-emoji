@@ -2,6 +2,7 @@ module.exports = {
   language: "en",
   showEmojiPerCommit: false,
   minorForBreakingInDevelopment: true,
+  tagPrefix: "",
   emojis: {},
   rules: {
     "emoji-from-type": true,
